@@ -1,0 +1,24 @@
+{
+  "name": "rick-and-morty",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nathan1824918/rick-and-morty.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nathan1824918/rick-and-morty/issues"
+  },
+  "homepage": "https://github.com/nathan1824918/rick-and-morty#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

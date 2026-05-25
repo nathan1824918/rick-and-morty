@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Rick and Morty</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Rick and Morty Personagens</h1>
+    
+    <p id="contador"></p>
+    <input type="text" id="busca" placeholder="Filtrar por nome...">
+    
+    <div id="cards"></div>
+
+    <script>
+        let todos = [];
+
+        // Busca os personagens no servidor Express
+        async function carregar() {
+            try {
+                const res = await fetch('/personagens'); // URL relativa
+                todos = await res.json();
+                exibir(todos);
+            } catch (erro) {
+                console.error("Erro ao carregar personagens:", erro);
+            }
+        }
+
+        // Cria um card HTML para cada personagem do array
+        function exibir(lista) {
+            document.getElementById('contador').textContent = `Exibindo ${lista.length} de ${todos.length} personagens`;
+            
+            const htmlCards = lista.map(p => `
+                <div class="card">
+                    <img src="${p.image}" alt="${p.name}">
+                    <div class="info">
+                        <h3>${p.name}</h3>
+                        <span class="status ${p.status.toLowerCase()}">${p.status}</span>
+                        <p>${p.species}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('cards').innerHTML = htmlCards;
+        }
+
+        // Filtra pelo nome ao digitar
+        document.getElementById('busca').addEventListener('input', function () {
+            const termo = this.value.toLowerCase();
+            const filtrados = todos.filter(p => p.name.toLowerCase().includes(termo));
+            exibir(filtrados);
+        });
+
+        // Inicializa a carga dos dados
+        carregar();
+    </script>
+</body>
+</html>
